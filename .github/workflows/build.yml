@@ -26,3 +26,7 @@ jobs:
           make \
             CFLAGS="-Wall -Wextra -std=c11" \
             LDFLAGS="-lncursesw"
+      - name: Test game logic with address and undefined behaviour sanitizers
+        run: |
+          gcc -std=c11 -Wall -Wextra -Werror -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -I. tests/logic_test.c logic.c -lncursesw -o "$RUNNER_TEMP/penguin-logic-tests"
+          "$RUNNER_TEMP/penguin-logic-tests"
